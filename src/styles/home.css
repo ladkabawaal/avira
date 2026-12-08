@@ -100,7 +100,7 @@ img {
 }
 
 .aw-header__logo {
-  height: clamp(36px, 4.6vw, 48px);
+  height: clamp(44px, 5.2vw, 60px);
   width: auto;
   display: block;
   object-fit: contain;
