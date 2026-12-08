@@ -330,7 +330,7 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
         }
       );
 
-      // 5. Stacked Full-Bleed Showcase Cards — Multi-Plane Parallax (bg zoom + inset card parallax)
+      // 5. Stacked Full-Bleed Showcase Cards — Multi-Plane Parallax (settles cleanly as each sticky card reaches top: 0)
       const showcaseCards = gsap.utils.toArray<HTMLElement>('.showcase-card');
       showcaseCards.forEach((card) => {
         const bg = card.querySelector('.showcase-card__bg');
@@ -340,15 +340,16 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
         if (bg) {
           gsap.fromTo(
             bg,
-            { scale: 1.1 },
+            { scale: 1.08 },
             {
               scale: 1,
               ease: 'none',
               scrollTrigger: {
                 trigger: card,
                 start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.6,
+                end: 'top top',
+                scrub: 0.25,
+                invalidateOnRefresh: true,
               },
             }
           );
@@ -357,15 +358,16 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
         if (title) {
           gsap.fromTo(
             title,
-            { y: 34 },
+            { y: 28 },
             {
-              y: -14,
+              y: 0,
               ease: 'none',
               scrollTrigger: {
                 trigger: card,
                 start: 'top bottom',
-                end: 'center center',
-                scrub: 0.6,
+                end: 'top top',
+                scrub: 0.25,
+                invalidateOnRefresh: true,
               },
             }
           );
@@ -374,15 +376,16 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
         if (inset) {
           gsap.fromTo(
             inset,
-            { y: 88 },
+            { y: 56 },
             {
-              y: -52,
+              y: 0,
               ease: 'none',
               scrollTrigger: {
                 trigger: card,
                 start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.45,
+                end: 'top top',
+                scrub: 0.25,
+                invalidateOnRefresh: true,
               },
             }
           );

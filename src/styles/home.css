@@ -274,7 +274,6 @@ img {
   align-items: center;
   justify-content: center;
   background-color: var(--aw-black);
-  contain: layout paint;
   transform: translateZ(0);
 }
 
@@ -801,7 +800,7 @@ img {
 .showcase-card {
   position: sticky;
   top: 0;
-  min-height: 102vh;
+  min-height: 100vh;
   border-top-left-radius: var(--aw-radius);
   border-top-right-radius: var(--aw-radius);
   overflow: hidden;
@@ -811,9 +810,7 @@ img {
   justify-content: space-between;
   padding: clamp(40px, 6vh, 68px) clamp(16px, 4vw, 48px) clamp(28px, 4vh, 48px);
   background-color: var(--aw-obsidian);
-  box-shadow: 0 -24px 65px rgba(0, 0, 0, 0.72);
-  contain: layout paint;
-  will-change: transform;
+  box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.48);
 }
 
 .showcase-card__bg {
@@ -823,7 +820,8 @@ img {
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  filter: brightness(0.56) contrast(1.06);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -833,9 +831,9 @@ img {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(6, 7, 14, 0.62) 0%,
-    rgba(6, 7, 14, 0.35) 45%,
-    rgba(6, 7, 14, 0.78) 100%
+    rgba(6, 7, 14, 0.72) 0%,
+    rgba(6, 7, 14, 0.52) 45%,
+    rgba(6, 7, 14, 0.84) 100%
   );
 }
 
@@ -887,10 +885,9 @@ img {
   text-transform: uppercase;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(8, 9, 14, 0.55);
+  background: rgba(8, 9, 14, 0.74);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: var(--aw-white);
-  backdrop-filter: blur(6px);
 }
 
 /* Inset Film-Framed Parallax Window */
