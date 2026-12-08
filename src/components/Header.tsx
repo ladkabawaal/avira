@@ -25,8 +25,11 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       }}
     >
       <Link to="/" className="aw-header__brand" aria-label="Avira World Home">
-        <span className="aw-header__badge">AVIRA</span>
-        <span className="aw-header__word">WORLD</span>
+        <img
+          src="/images/avira-logo.png"
+          alt="Avira World"
+          className="aw-header__logo"
+        />
       </Link>
 
       <button

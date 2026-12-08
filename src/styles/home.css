@@ -98,6 +98,22 @@ img {
   gap: 8px;
 }
 
+.aw-header__logo {
+  height: clamp(32px, 4.2vw, 44px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.aw-header:not(.aw-header--inside-hero) .aw-header__brand,
+.aw-header:has(.aw-header__menu-btn.is-open) .aw-header__brand {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
 .aw-header__badge {
   display: inline-block;
   background: linear-gradient(135deg, var(--aw-blue), var(--aw-violet));
@@ -1728,10 +1744,9 @@ img {
 }
 
 .avira-home .aw-header:not(.aw-header--inside-hero):not(:has(.is-open)) .aw-header__brand {
-  padding: 5px 10px 5px 5px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(11, 12, 18, 0.1);
 }
 
