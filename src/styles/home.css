@@ -611,41 +611,6 @@ img {
   border-radius: 4px;
 }
 
-/* 35mm Analog Film Sprocket Strip */
-.film-strip {
-  position: relative;
-  z-index: 4;
-  width: 100%;
-  background-color: #040407;
-  padding: 6px 14px 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.film-strip__meta {
-  display: flex;
-  justify-content: space-between;
-  font-family: monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.52);
-  margin-bottom: 5px;
-}
-
-.film-strip__holes {
-  display: grid;
-  grid-template-columns: repeat(22, 1fr);
-  gap: clamp(6px, 1.4vw, 18px);
-}
-
-.film-strip__hole {
-  height: clamp(10px, 1.8vw, 18px);
-  border-radius: 3px;
-  background-color: #e9ecf8;
-  opacity: 0.9;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
-}
-
 /* ---------------- SECTION 3: PLAY / SHOWREEL ---------------- */
 .play-section {
   position: sticky;
@@ -1881,22 +1846,6 @@ img {
 
 .avira-home .manifesto-script-accent__bar {
   background: linear-gradient(90deg, rgba(106, 36, 255, 0.34), rgba(196, 44, 255, 0.42));
-}
-
-.avira-home .film-strip {
-  background-color: #ffffff;
-  border-top: 1px solid rgba(11, 12, 18, 0.12);
-  border-bottom: 1px solid rgba(11, 12, 18, 0.12);
-}
-
-.avira-home .film-strip__meta {
-  color: rgba(11, 12, 18, 0.62);
-}
-
-.avira-home .film-strip__hole {
-  background-color: #0b0c12;
-  opacity: 0.85;
-  box-shadow: none;
 }
 
 .avira-home .play-section {

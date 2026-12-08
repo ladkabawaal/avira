@@ -209,26 +209,3 @@ export const LearnMoreScribble: React.FC<DoodleProps> = ({ className = '' }) => 
     />
   </svg>
 );
-
-/** 35mm Analog Film Sprocket Strip (matching Kodak Portra edge in Manifesto & PLAY) */
-export const FilmSprocketStrip: React.FC<{ variant?: 'bottom' | 'top'; label?: string }> = ({
-  variant = 'bottom',
-  label = 'AVIRA FILM 400',
-}) => {
-  const holes = Array.from({ length: 22 });
-  return (
-    <div className={`film-strip film-strip--${variant}`} aria-hidden="true">
-      <div className="film-strip__meta">
-        <span>&#9654; 002</span>
-        <span>&#8594; 11A</span>
-        <span>{label}</span>
-        <span>&#8594; #F4 35</span>
-      </div>
-      <div className="film-strip__holes">
-        {holes.map((_, idx) => (
-          <span key={idx} className="film-strip__hole" />
-        ))}
-      </div>
-    </div>
-  );
-};

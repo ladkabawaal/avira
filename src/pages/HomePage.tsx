@@ -15,7 +15,6 @@ import {
   CurvedArrowLeft,
   CurvedArrowRight,
   DoubleChevronDoodle,
-  FilmSprocketStrip,
   ForwardArrowCircleDoodle,
   LearnMoreScribble,
   ManifestoUnderlineDoodle,
@@ -642,14 +641,10 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
             </div>
           </div>
         </div>
-
-        <FilmSprocketStrip variant="bottom" label="AVIRA FILM 400" />
       </section>
 
       {/* ==================== SECTION 3: PLAY / SHOWREEL ==================== */}
       <section className="play-section" aria-label="Avira World Showreel">
-        <FilmSprocketStrip variant="top" label="STUDIO REEL 35MM" />
-
         <div
           className="play-viewport"
           style={{
@@ -699,8 +694,6 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
             </span>
           </button>
         </div>
-
-        <FilmSprocketStrip variant="bottom" label="AVIRA WORLD" />
       </section>
 
       {/* ==================== SECTION 4A: LATEST BANNER ==================== */}
