@@ -810,9 +810,3 @@
     justify-content: center;
   }
 }
-
-@media (orientation: portrait) {
-  .about-page {
-    min-height: 60vw;
-  }
-}

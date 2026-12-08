@@ -789,9 +789,3 @@
     justify-content: center;
   }
 }
-
-@media (orientation: portrait) {
-  .approach-page {
-    min-height: 60vw;
-  }
-}

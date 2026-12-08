@@ -1687,7 +1687,8 @@ img {
 
   .edge-arrow-left,
   .edge-arrow-right {
-    display: none;
+    width: 44px;
+    opacity: 0.8;
   }
 
   .edge-thumb-left {
@@ -1717,16 +1718,17 @@ img {
   }
 
   .news-arrow-doodle {
-    display: none;
+    width: 46px;
+    opacity: 0.85;
   }
 
   .footer-tiles {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
   }
 
-  .footer-tile:last-child {
-    grid-column: span 2;
-    aspect-ratio: 21 / 9;
+  .footer-tile__label {
+    font-size: clamp(0.65rem, 2.5vw, 0.9rem);
   }
 }
 
@@ -1956,33 +1958,4 @@ img {
 .avira-home .footer-legal__socials a:hover,
 .avira-home .footer-legal__copy strong {
   color: #0b0c12;
-}
-
-/* Portrait viewports with 1440px desktop viewport width: cap vh to laptop aspect (~60vw) so no extra vertical blank space appears */
-@media (orientation: portrait) {
-  .hero-runway {
-    height: 117vw;
-  }
-
-  .hero-sticky {
-    height: 60vw;
-  }
-
-  .hero-box {
-    --base-h: min(38vw, 580px);
-    height: calc(var(--base-h) + (60vw - var(--base-h)) * var(--hero-p));
-  }
-
-  .latest-banner {
-    min-height: 54vw;
-  }
-
-  .showcase-card {
-    min-height: 62vw;
-    padding: clamp(40px, 3.6vw, 68px) clamp(16px, 4vw, 48px) clamp(28px, 2.5vw, 48px);
-  }
-
-  .stub-page {
-    min-height: 60vw;
-  }
 }
