@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { NavOverlay } from './components/Header';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ApproachPage } from './pages/ApproachPage';
 import { StubPage } from './pages/StubPage';
+
+gsap.registerPlugin(ScrollTrigger);
+gsap.config({ force3D: true });
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
