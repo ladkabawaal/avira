@@ -8,12 +8,7 @@
 
 /* Scoped high-contrast adaptive HeaderBar for light About canvas */
 .about-page .aw-header__brand {
-  padding: 6px 10px 6px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(11, 12, 18, 0.1);
-  box-shadow: 0 6px 20px rgba(11, 12, 18, 0.08);
+  background: transparent;
 }
 
 .about-page .aw-header__word {

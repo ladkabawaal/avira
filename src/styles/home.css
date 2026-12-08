@@ -96,22 +96,14 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  background: transparent;
 }
 
 .aw-header__logo {
-  height: clamp(32px, 4.2vw, 44px);
+  height: clamp(36px, 4.6vw, 48px);
   width: auto;
   display: block;
   object-fit: contain;
-  border-radius: 4px;
-}
-
-.aw-header:not(.aw-header--inside-hero) .aw-header__brand,
-.aw-header:has(.aw-header__menu-btn.is-open) .aw-header__brand {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .aw-header__badge {
@@ -1744,10 +1736,7 @@ img {
 }
 
 .avira-home .aw-header:not(.aw-header--inside-hero):not(:has(.is-open)) .aw-header__brand {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(11, 12, 18, 0.1);
+  background: transparent;
 }
 
 .avira-home .aw-header:not(.aw-header--inside-hero):not(:has(.is-open)) .aw-header__word {
