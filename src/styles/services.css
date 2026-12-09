@@ -1344,58 +1344,73 @@
 }
 
 @media (max-width: 900px) {
+  .svc-v-hero,
+  .svc-v-hero__canvas {
+    min-height: clamp(460px, 64vh, 640px);
+  }
+
+  .svc-v-hero__canvas {
+    padding: 96px 16px 64px;
+  }
+
   .svc-v-wing {
-    width: 96px;
-    opacity: 0.72;
+    top: -6%;
+    bottom: -6%;
+    width: clamp(76px, 16vw, 132px);
+    opacity: 0.78;
   }
 
   .svc-v-wing--left {
-    left: -34px;
+    left: -30px;
   }
 
   .svc-v-wing--right {
-    right: -34px;
+    right: -30px;
+  }
+
+  .svc-v-wing__card {
+    aspect-ratio: 3 / 4;
   }
 
   .svc-v-hero__stage {
-    padding-inline: 58px;
+    padding-inline: clamp(54px, 14vw, 118px);
   }
 
   .svc-v-hero__brand-row {
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .svc-v-hero__avatar {
-    width: 24px;
-    height: 24px;
-    font-size: 0.68rem;
-  }
-
-  .svc-v-hero__brand-label {
+    width: 26px;
+    height: 26px;
     font-size: 0.72rem;
   }
 
+  .svc-v-hero__brand-label {
+    font-size: clamp(0.72rem, 1.6vw, 0.84rem);
+  }
+
   .svc-v-hero__headline {
-    font-size: clamp(1.35rem, 5.4vw, 2.1rem);
-    line-height: 0.96;
-    margin-bottom: 10px;
+    font-size: clamp(1.6rem, 6vw, 3.2rem);
+    line-height: 0.94;
+    margin-bottom: 12px;
   }
 
   .svc-v-hero__subcopy {
-    font-size: 0.74rem;
-    line-height: 1.45;
-    margin-bottom: 16px;
+    font-size: clamp(0.78rem, 1.8vw, 0.98rem);
+    line-height: 1.5;
+    margin-bottom: 18px;
   }
 
   .svc-v-hero__actions {
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .svc-v-hero__stage .svc-v-btn {
-    padding: 9px 14px;
-    font-size: 0.68rem;
+    padding: 10px 16px;
+    font-size: 0.72rem;
   }
 
   .svc-v-bands {
