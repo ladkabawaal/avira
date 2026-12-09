@@ -1642,6 +1642,19 @@ img {
     padding: 16px;
   }
 
+  .manifesto-section {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 96px;
+    padding-bottom: 84px;
+  }
+
+  .manifesto-inner {
+    padding-bottom: 0;
+  }
+
   .manifesto-script-overlay {
     top: 36%;
     left: 50%;
