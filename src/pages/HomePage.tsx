@@ -455,32 +455,32 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
       // 7. NEWS Polaroid Collage Parallax & Doodle Draw-In
       gsap.fromTo(
         '.news-title',
-        { y: -22 },
+        { y: -12 },
         {
-          y: 24,
+          y: 0,
           ease: 'none',
           scrollTrigger: {
             trigger: '.news-section',
             start: 'top bottom',
-            end: 'center center',
-            scrub: 0.6,
+            end: 'top 30%',
+            scrub: 0.35,
           },
         }
       );
 
-      const polaroidSpeeds = [-34, -56, -42, -68];
+      const polaroidSpeeds = [-16, -34, -28, -46];
       gsap.utils.toArray<HTMLElement>('.news-polaroid-row').forEach((row, idx) => {
         gsap.fromTo(
           row,
-          { y: 42 },
+          { y: 28 },
           {
-            y: polaroidSpeeds[idx] ?? -40,
+            y: polaroidSpeeds[idx] ?? -28,
             ease: 'none',
             scrollTrigger: {
               trigger: '.news-section',
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.6,
+              scrub: 0.4,
             },
           }
         );
@@ -498,20 +498,21 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
         },
       });
 
-      // 8. Footer Giant AVIRA Letter Stagger Wave Settle (matching frame 54 -> 56)
-      const offsets = [14, 34, 52, 68, 86];
+      // 8. Footer Giant AVIRA Letter Stagger Wave Settle (settles cleanly before page bottom)
+      const offsets = [12, 24, 36, 48, 60];
       gsap.utils.toArray<HTMLElement>('.footer-letter').forEach((letter, idx) => {
         gsap.fromTo(
           letter,
-          { yPercent: offsets[idx] ?? 40 },
+          { yPercent: offsets[idx] ?? 36 },
           {
             yPercent: 0,
             ease: 'none',
             scrollTrigger: {
               trigger: '.aw-footer',
               start: 'top 95%',
-              end: 'bottom bottom',
-              scrub: 0.65,
+              end: 'top 42%',
+              scrub: 0.25,
+              invalidateOnRefresh: true,
             },
           }
         );
