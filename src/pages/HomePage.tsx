@@ -426,9 +426,9 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
 
       gsap.fromTo(
         '.edge-center-photo',
-        { y: 24, rotation: -6 },
+        { y: 28, rotation: -6 },
         {
-          y: -18,
+          y: 4,
           rotation: -2,
           ease: 'none',
           scrollTrigger: {
