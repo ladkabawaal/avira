@@ -1345,16 +1345,28 @@
 
 @media (max-width: 900px) {
   .svc-v-wing {
-    width: 96px;
-    opacity: 0.72;
+    width: 68px;
+    opacity: 0.65;
   }
 
   .svc-v-wing--left {
-    left: -34px;
+    left: -28px;
   }
 
   .svc-v-wing--right {
-    right: -34px;
+    right: -28px;
+  }
+
+  .svc-v-hero__stage {
+    padding-inline: 46px;
+  }
+
+  .svc-v-hero__headline {
+    font-size: clamp(1.85rem, 7.2vw, 2.7rem);
+  }
+
+  .svc-v-hero__subcopy {
+    font-size: 0.88rem;
   }
 
   .svc-v-bands {
