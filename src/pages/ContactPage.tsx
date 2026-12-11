@@ -13,7 +13,8 @@ interface ContactPageProps {
   onToggleMenu: () => void;
 }
 
-const STUDIO_EMAIL = 'hello@aviraworld.com';
+const STUDIO_EMAIL = 'team@aviraworld.co.in';
+const STUDIO_PHONES = ['+91 8210963671', '+91 7903155836'];
 
 const TIMELINE_OPTIONS = [
   'Exploring / Early Idea',
@@ -41,17 +42,31 @@ const NEXT_STEPS = [
 
 export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMenu }) => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const startedAtRef = useRef<number>(0);
   const [selectedServices, setSelectedServices] = useState<string[]>(['Website Development']);
   const [stage, setStage] = useState<string>('Ready to Start Soon');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [details, setDetails] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submittedSnapshot, setSubmittedSnapshot] = useState<{
+    name: string;
+    email: string;
+    phone: string;
+    company: string;
+    services: string[];
+    stage: string;
+    details: string;
+  } | null>(null);
   const [copied, setCopied] = useState(false);
 
   useLayoutEffect(() => {
+    startedAtRef.current = Date.now();
     const root = rootRef.current;
     if (!root) return;
 
@@ -127,44 +142,97 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
     }
   };
 
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent(
-      `Project Inquiry — ${name.trim() || 'Avira World Website'}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${name.trim()}`,
-        `Email: ${email.trim()}`,
-        company.trim() ? `Brand / Company: ${company.trim()}` : '',
-        `Services: ${selectedServices.length ? selectedServices.join(', ') : 'General Inquiry'}`,
-        `Stage: ${stage}`,
-        '',
-        'Project Details:',
-        details.trim(),
-      ]
-        .filter(Boolean)
-        .join('\n')
-    );
-    return `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !details.trim()) {
-      setError('Please enter your name, email address, and a brief note about your project.');
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedCompany = company.trim();
+    const trimmedDetails = details.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedPhone || !trimmedDetails) {
+      setError('Please enter your name, email address, phone number, and project details.');
       return;
     }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    const phoneRegex = /^[+\d\s\-()]{7,25}$/;
+    if (!phoneRegex.test(trimmedPhone)) {
+      setError('Please enter a valid phone number.');
+      return;
+    }
+
     setError('');
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: trimmedPhone,
+          company: trimmedCompany,
+          services: selectedServices,
+          stage,
+          message: trimmedDetails,
+          website: honeypot,
+          _startedAt: startedAtRef.current,
+        }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || result.error) {
+        throw new Error(
+          result.error || 'Failed to send message via Zoho SMTP. Please try again.'
+        );
+      }
+
+      setSubmittedSnapshot({
+        name: trimmedName,
+        email: trimmedEmail,
+        phone: trimmedPhone,
+        company: trimmedCompany,
+        services: selectedServices,
+        stage,
+        details: trimmedDetails,
+      });
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setCompany('');
+      setDetails('');
+      setHoneypot('');
+      startedAtRef.current = Date.now();
+    } catch (err: unknown) {
+      const errMsg =
+        err instanceof Error
+          ? err.message
+          : 'An error occurred while sending your message. Please try again.';
+      setError(errMsg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
-    setName('');
-    setEmail('');
-    setCompany('');
-    setDetails('');
+    setSubmittedSnapshot(null);
     setError('');
+    startedAtRef.current = Date.now();
   };
 
   return (
@@ -251,6 +319,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
             </div>
 
             <div className="cnt-info__block">
+              <span className="cnt-info__label">PHONE &amp; STUDIO</span>
+              <div className="cnt-phone-list">
+                {STUDIO_PHONES.map((num) => (
+                  <a
+                    key={num}
+                    href={`tel:${num.replace(/[^+\d]/g, '')}`}
+                    className="cnt-phone-link"
+                  >
+                    {num}
+                  </a>
+                ))}
+              </div>
+              <p className="cnt-info__note">Ranchi, Jharkhand, India</p>
+            </div>
+
+            <div className="cnt-info__block">
               <span className="cnt-info__label">CONNECT ONLINE</span>
               <div className="cnt-socials">
                 <a
@@ -287,45 +371,61 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
           </aside>
 
           <div className="cnt-form-wrap">
-            {submitted ? (
+            {submitted && submittedSnapshot ? (
               <div className="cnt-success">
-                <span className="cnt-success__badge">INQUIRY PREPARED</span>
-                <h2 className="cnt-success__title">THANK YOU, {name.trim().toUpperCase()}.</h2>
+                <span className="cnt-success__badge">MESSAGE DELIVERED</span>
+                <h2 className="cnt-success__title">
+                  THANK YOU, {submittedSnapshot.name.toUpperCase()}.
+                </h2>
                 <p className="cnt-success__copy">
-                  Your project brief is ready. Click below to send it directly through your email
-                  client to <strong>{STUDIO_EMAIL}</strong>, or edit and submit another note.
+                  Your inquiry has been delivered securely to <strong>{STUDIO_EMAIL}</strong>. We
+                  will review your brief and get back to you shortly.
                 </p>
 
                 <div className="cnt-success__summary">
                   <div>
                     <strong>Focus:</strong>{' '}
-                    {selectedServices.length ? selectedServices.join(', ') : 'General Inquiry'}
+                    {submittedSnapshot.services.length
+                      ? submittedSnapshot.services.join(', ')
+                      : 'General Inquiry'}
                   </div>
                   <div>
-                    <strong>Stage:</strong> {stage}
+                    <strong>Phone:</strong> {submittedSnapshot.phone}
                   </div>
-                  {company.trim() && (
+                  <div>
+                    <strong>Stage:</strong> {submittedSnapshot.stage}
+                  </div>
+                  {submittedSnapshot.company && (
                     <div>
-                      <strong>Brand:</strong> {company.trim()}
+                      <strong>Brand:</strong> {submittedSnapshot.company}
                     </div>
                   )}
                   <div>
-                    <strong>Brief:</strong> {details.trim()}
+                    <strong>Brief:</strong> {submittedSnapshot.details}
                   </div>
                 </div>
 
                 <div className="cnt-success__actions">
-                  <a href={buildMailtoHref()} className="cnt-submit-btn">
-                    <span>OPEN IN EMAIL APP</span>
-                    <span aria-hidden="true">&#8599;</span>
-                  </a>
-                  <button type="button" onClick={handleReset} className="cnt-reset-btn">
-                    EDIT / NEW BRIEF
+                  <button type="button" onClick={handleReset} className="cnt-submit-btn">
+                    <span>SEND ANOTHER INQUIRY</span>
+                    <span aria-hidden="true">&#8594;</span>
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
+                <div className="cnt-hp" aria-hidden="true">
+                  <label htmlFor="cnt-website">Website</label>
+                  <input
+                    id="cnt-website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 <h2 className="cnt-form-title">TELL US ABOUT YOUR PROJECT</h2>
                 <p className="cnt-form-sub">
                   Select what you need support with and share a few lines about your goals.
@@ -403,18 +503,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
                   </div>
                 </div>
 
-                <div className="cnt-field-group">
-                  <label htmlFor="cnt-company" className="cnt-field-label">
-                    BRAND / COMPANY (OPTIONAL)
-                  </label>
-                  <input
-                    id="cnt-company"
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Your brand or studio name"
-                    className="cnt-input"
-                  />
+                <div className="cnt-field-group cnt-inputs-row">
+                  <div>
+                    <label htmlFor="cnt-phone" className="cnt-field-label">
+                      PHONE NUMBER *
+                    </label>
+                    <input
+                      id="cnt-phone"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 9876543210"
+                      className="cnt-input"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="cnt-company" className="cnt-field-label">
+                      BRAND / COMPANY (OPTIONAL)
+                    </label>
+                    <input
+                      id="cnt-company"
+                      type="text"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Your brand or studio name"
+                      className="cnt-input"
+                    />
+                  </div>
                 </div>
 
                 <div className="cnt-field-group">
@@ -434,11 +550,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
                 {error && <div className="cnt-error">{error}</div>}
 
                 <div className="cnt-submit-row">
-                  <button type="submit" className="cnt-submit-btn">
-                    <span>PREPARE &amp; SEND INQUIRY</span>
+                  <button type="submit" className="cnt-submit-btn" disabled={isSubmitting}>
+                    <span>{isSubmitting ? 'SENDING INQUIRY...' : 'SEND INQUIRY'}</span>
                     <span aria-hidden="true">&#8594;</span>
                   </button>
-                  <span className="cnt-submit-hint">Clear, purposeful replies — zero fluff.</span>
+                  <span className="cnt-submit-hint">
+                    Delivered directly to {STUDIO_EMAIL}.
+                  </span>
                 </div>
               </form>
             )}

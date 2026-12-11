@@ -228,6 +228,34 @@
   color: rgba(11, 12, 18, 0.66);
 }
 
+.cnt-phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cnt-phone-link {
+  font-family: var(--aw-font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  letter-spacing: 0.02em;
+  color: #0b0c12;
+  transition: color 0.2s ease;
+}
+
+.cnt-phone-link:hover {
+  color: var(--aw-blue);
+}
+
+.cnt-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .cnt-socials {
   display: flex;
   flex-wrap: wrap;
@@ -420,9 +448,14 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.cnt-submit-btn:hover {
+.cnt-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 22px 46px rgba(106, 36, 255, 0.34);
+}
+
+.cnt-submit-btn:disabled {
+  opacity: 0.68;
+  cursor: wait;
 }
 
 .cnt-submit-hint {
