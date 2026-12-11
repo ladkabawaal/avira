@@ -7,7 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ApproachPage } from './pages/ApproachPage';
-import { StubPage } from './pages/StubPage';
+import { ContactPage } from './pages/ContactPage';
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.config({ force3D: true });
@@ -68,10 +68,7 @@ const AppShell: React.FC = () => {
         <Route
           path="/contact"
           element={
-            <StubPage
-              tag="AVIRA WORLD / 05"
-              title="CONTACT"
-              description="Separate Contact page route for Avira World. Only the Home page (/) is built in this phase."
+            <ContactPage
               isMenuOpen={isMenuOpen}
               onToggleMenu={() => setIsMenuOpen((prev) => !prev)}
             />
