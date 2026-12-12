@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { NavOverlay } from './components/Header';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -13,20 +15,54 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.config({ force3D: true });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-const ScrollToTop: React.FC = () => {
+const ScrollToTop: React.FC<{ lenisRef: React.RefObject<Lenis | null> }> = ({ lenisRef }) => {
   const { pathname } = useLocation();
   useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true });
     window.scrollTo(0, 0);
-  }, [pathname]);
+    ScrollTrigger.refresh();
+  }, [pathname, lenisRef]);
   return null;
 };
 
 const AppShell: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+    });
+    lenisRef.current = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      lenisRef.current?.stop();
+    } else {
+      lenisRef.current?.start();
+    }
+  }, [isMenuOpen]);
 
   return (
     <>
-      <ScrollToTop />
+      <ScrollToTop lenisRef={lenisRef} />
       <NavOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
       <Routes>
         <Route
