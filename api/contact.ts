@@ -28,21 +28,43 @@ const ALLOWED_EXACT_ORIGINS = new Set([
   'https://aviraworld.co.in',
   'https://www.aviraworld.co.in',
   'https://tech.aviraworld.co.in',
+  'https://aviraworld.com',
+  'https://www.aviraworld.com',
   'http://localhost:5173',
   'http://localhost:4173',
   'http://localhost:3000',
 ]);
 
-function isAllowedOrigin(origin: string | undefined, host: string | undefined): boolean {
-  if (!origin) return true; // Same-origin or non-browser client without Origin header
+function isAllowedOrigin(
+  origin: string | undefined,
+  hosts: string[],
+  secFetchSite: string | undefined
+): boolean {
+  if (!origin) return true;
+  if (secFetchSite === 'same-origin') return true;
   if (ALLOWED_EXACT_ORIGINS.has(origin)) return true;
 
   try {
     const parsed = new URL(origin);
-    if (parsed.protocol === 'https:' && host && parsed.host === host) return true;
+    const originHost = parsed.host.toLowerCase();
+    const originHostname = parsed.hostname.toLowerCase();
+
     if (
       parsed.protocol === 'https:' &&
-      (parsed.hostname.endsWith('.aviraworld.co.in') || parsed.hostname.endsWith('.vercel.app'))
+      hosts.some((h) => h === originHost || h.split(':')[0] === originHostname)
+    ) {
+      return true;
+    }
+
+    if (
+      parsed.protocol === 'https:' &&
+      (originHostname === 'aviraworld.co.in' ||
+        originHostname.endsWith('.aviraworld.co.in') ||
+        originHostname === 'aviraworld.com' ||
+        originHostname.endsWith('.aviraworld.com') ||
+        originHostname === 'aviraworld.in' ||
+        originHostname.endsWith('.aviraworld.in') ||
+        originHostname.endsWith('.vercel.app'))
     ) {
       return true;
     }
@@ -175,7 +197,14 @@ function checkRateLimit(clientIp: string): boolean {
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const originHeader = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
-  const hostHeader = typeof req.headers.host === 'string' ? req.headers.host : undefined;
+  const rawForwardedHost =
+    typeof req.headers['x-forwarded-host'] === 'string' ? req.headers['x-forwarded-host'] : '';
+  const rawHost = typeof req.headers.host === 'string' ? req.headers.host : '';
+  const candidateHosts = [...rawForwardedHost.split(','), ...rawHost.split(',')]
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  const secFetchSite =
+    typeof req.headers['sec-fetch-site'] === 'string' ? req.headers['sec-fetch-site'] : undefined;
 
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -183,7 +212,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Vary', 'Origin');
 
-  if (!isAllowedOrigin(originHeader, hostHeader)) {
+  if (!isAllowedOrigin(originHeader, candidateHosts, secFetchSite)) {
     return sendJson(res, 403, { error: 'Forbidden origin.' });
   }
 
