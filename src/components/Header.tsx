@@ -133,15 +133,6 @@ export const NavOverlay: React.FC<NavOverlayProps> = ({ isOpen, onClose }) => {
             </span>
           ))}
         </div>
-
-        <div className="aw-nav-overlay__socials">
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer">
-            LINKEDIN
-          </a>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer">
-            INSTAGRAM
-          </a>
-        </div>
       </div>
     </nav>
   );

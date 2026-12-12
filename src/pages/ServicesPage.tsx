@@ -1108,18 +1108,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ isMenuOpen, onToggle
         </div>
 
         <div className="svc-v-finale__bottom">
-          <div className="svc-v-finale__socials">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer">
-              Instagram
-            </a>
-            <a href="https://behance.net" target="_blank" rel="noreferrer">
-              Behance
-            </a>
-          </div>
-
           <nav className="svc-v-finale__nav" aria-label="Site Navigation">
             <Link to="/">Home</Link>
             <Link to="/about">About</Link>

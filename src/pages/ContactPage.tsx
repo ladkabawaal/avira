@@ -333,36 +333,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
               <p className="cnt-info__note">Ranchi, Jharkhand, India</p>
             </div>
 
-            <div className="cnt-info__block">
-              <span className="cnt-info__label">CONNECT ONLINE</span>
-              <div className="cnt-socials">
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cnt-social-link"
-                >
-                  LINKEDIN &#8599;
-                </a>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cnt-social-link"
-                >
-                  INSTAGRAM &#8599;
-                </a>
-                <a
-                  href="https://behance.net"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cnt-social-link"
-                >
-                  BEHANCE &#8599;
-                </a>
-              </div>
-            </div>
-
             <div className="cnt-studio-card">
               <img src="/images/collage-team.jpg" alt="Avira World studio desk" />
               <span className="cnt-studio-card__cap">AVIRA WORLD STUDIO</span>

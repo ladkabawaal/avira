@@ -695,17 +695,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ isMenuOpen, onToggleMenu }
         </nav>
 
         <div className="footer-legal">
-          <div className="footer-legal__socials">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
-              LINKEDIN
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer">
-              INSTAGRAM
-            </a>
-            <a href="https://behance.net" target="_blank" rel="noreferrer">
-              BEHANCE
-            </a>
-          </div>
           <p className="footer-legal__copy">
             CREATIVE &amp; DIGITAL STUDIO &mdash; <strong>AVIRA WORLD</strong> &copy; ALL RIGHTS
             RESERVED 2026
