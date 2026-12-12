@@ -43,7 +43,7 @@ const MANIFESTO_LINES = [
 
 const HERO_KICKER_WORDS = ['WE', 'TURN', 'BRANDS', 'INTO'];
 const HERO_GIANT_LETTERS = ['E', 'X', 'P', 'E', 'R', 'I', 'E', 'N', 'C', 'E', 'S'];
-const FOOTER_LETTERS = ['A', 'V', 'I', 'R', 'A'];
+const FOOTER_LETTERS = ['A', 'V', 'I', 'R', 'A', ' ', 'W', 'O', 'R', 'L', 'D'];
 
 export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -498,8 +498,8 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
         },
       });
 
-      // 8. Footer Giant AVIRA Letter Stagger Wave Settle (settles cleanly before page bottom)
-      const offsets = [12, 24, 36, 48, 60];
+      // 8. Footer Giant AVIRA WORLD Letter Stagger Wave Settle (settles cleanly before page bottom)
+      const offsets = [10, 18, 26, 34, 42, 42, 34, 26, 18, 10];
       gsap.utils.toArray<HTMLElement>('.footer-letter').forEach((letter, idx) => {
         gsap.fromTo(
           letter,
@@ -849,12 +849,16 @@ export const HomePage: React.FC<HomePageProps> = ({ isMenuOpen, onToggleMenu }) 
 
       {/* ==================== SECTION 7: GIANT FOOTER ==================== */}
       <footer className="aw-footer" aria-label="Site Footer">
-        <div className="footer-wordmark" aria-label="AVIRA">
-          {FOOTER_LETTERS.map((letter, idx) => (
-            <span key={`${letter}-${idx}`} className="footer-letter">
-              {letter}
-            </span>
-          ))}
+        <div className="footer-wordmark" aria-label="AVIRA WORLD">
+          {FOOTER_LETTERS.map((letter, idx) =>
+            letter === ' ' ? (
+              <span key={`space-${idx}`} className="footer-letter--space" aria-hidden="true" />
+            ) : (
+              <span key={`${letter}-${idx}`} className="footer-letter">
+                {letter}
+              </span>
+            )
+          )}
         </div>
 
         <nav className="footer-tiles" aria-label="Footer Pages">
