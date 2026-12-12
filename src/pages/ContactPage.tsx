@@ -109,14 +109,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ isMenuOpen, onToggleMe
 
       gsap.fromTo(
         '.cnt-next-step',
-        { y: 28, opacity: 0 },
+        { y: 22 },
         {
           y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.12,
+          duration: 0.55,
+          stagger: 0.1,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '.cnt-next__grid', start: 'top 84%', once: true },
+          scrollTrigger: { trigger: '.cnt-next', start: 'top 96%', once: true },
         }
       );
 
